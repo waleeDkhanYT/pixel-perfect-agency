@@ -1,73 +1,131 @@
-# Welcome to your Lovable project
+# NovaX Agency
 
-## Project info
+[![Live demo](https://img.shields.io/badge/Live_Demo-Visit_Site-06b6d4?style=for-the-badge)](https://pixel-perfect-agency-gamma.vercel.app/)
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+NovaX is a polished, responsive agency website for brands seeking strategy, marketing, and digital development services. The site presents the agency's expertise, work process, portfolio, pricing, testimonials, and frequently asked questions through a consistent dark, gradient-focused visual system.
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- Responsive landing page with animated sections and scroll reveal effects
+- Dedicated service pages for SEO, performance marketing, mobile development, social media, web development, and CMS development
+- About, careers, blog, contact, and 404 pages
+- Dynamic service routes driven by `src/data/services.ts`
+- Animated counters and statistics
+- shadcn/ui primitives with Radix UI
+- Framer Motion transitions and Tailwind CSS styling
+- Vitest and Testing Library setup
 
-**Use Lovable**
+## Tech Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+- React 18
+- TypeScript
+- Vite 5
+- React Router 6
+- Tailwind CSS 3
+- shadcn/ui and Radix UI
+- Framer Motion
+- TanStack React Query
+- React Hook Form and Zod
+- Vitest and jsdom
 
-Changes made via Lovable will be committed automatically to this repo.
+## Project Structure
 
-**Use your preferred IDE**
+```text
+src/
+├── assets/          # Local visual assets
+├── components/
+│   ├── sections/    # Landing-page and shared layout sections
+│   ├── ui/          # shadcn/ui and Radix UI components
+│   ├── NavLink.tsx
+│   └── PageHero.tsx
+├── data/
+│   └── services.ts  # Service names, descriptions, features, and benefits
+├── hooks/           # Mobile, toast, reveal, and counter hooks
+├── lib/             # Shared utilities
+├── pages/           # Route-level React components
+└── test/            # Vitest setup and test files
+```
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Routes
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+| Route | Page |
+| --- | --- |
+| `/` | Agency landing page |
+| `/services/:slug` | Individual service detail |
+| `/about` | About NovaX |
+| `/careers` | Careers |
+| `/blog` | Agency blog |
+| `/contact` | Contact page |
+| `*` | 404 not found |
 
-Follow these steps:
+Available service slugs are defined in `src/data/services.ts`:
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+- `seo-optimization`
+- `performance-marketing`
+- `mobile-development`
+- `social-media`
+- `web-development`
+- `cms-development`
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## Getting Started
 
-# Step 3: Install the necessary dependencies.
-npm i
+### Prerequisites
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+- Node.js 18 or newer
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/waleeDkhanYT/pixel-perfect-agency.git
+cd pixel-perfect-agency
+npm install
+```
+
+### Development
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The Vite development server runs on `http://localhost:8080`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Production Build
 
-**Use GitHub Codespaces**
+```bash
+npm run build
+npm run preview
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Linting and Tests
 
-## What technologies are used for this project?
+```bash
+npm run lint
+npm test
+npm run test:watch
+```
 
-This project is built with:
+## Deployment
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+The project is a Vite single-page application and can be deployed to Vercel, Netlify, GitHub Pages, or another static host.
 
-## How can I deploy this project?
+For a fresh deployment:
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+```bash
+npm run build
+```
 
-## Can I connect a custom domain to my Lovable project?
+Publish the generated `dist/` directory. If the host supports SPA routing, configure a fallback to `index.html` so routes such as `/about` and `/services/web-development` work on direct visits.
 
-Yes, you can!
+## Development Notes
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- The `@` import alias points to `src/`
+- Global theme variables and utility classes are configured in `src/index.css`
+- Tailwind theme extensions and animations are defined in `tailwind.config.ts`
+- The contact form currently prevents submission and does not send data to a backend
+- Service statistics and FAQs are mapped inside `src/pages/ServiceDetail.tsx`
+- Lovable development tagging is enabled only in development mode
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Live Site
+
+https://pixel-perfect-agency-gamma.vercel.app/
